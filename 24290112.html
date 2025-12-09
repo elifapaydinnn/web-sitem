@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oyunculuk Ajansı Sayfası - Apaydın Ajans</title>
+
+    <style>
+        /* TEMEL STİLLER */
+        :root {
+            --primary-color: #A00000; /* Koyu Kırmızı/Bordo */
+            --secondary-color: #D4AF37; /* Altın Sarısı */
+            --text-color: #333;
+            --background-light: #f9f9f9;
+            --background-dark: #fff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-color);
+        }
+
+        /* HEADER ve NAVİGASYON */
+        header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+
+        /* HERO GÖRSELİ STİLİ */
+        .hero-image {
+            margin: 10px auto;
+            max-width: 1200px;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%; 
+            height: auto;
+            max-height: 400px; 
+            object-fit: cover; 
+            border-radius: 8px;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; 
+            gap: 20px;
+            padding-top: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-bottom: 2px solid transparent; 
+            transition: border-bottom 0.3s, color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        /* DROPDOWN (ALT MENÜ) STİLLERİ */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none; 
+            position: absolute;
+            background-color: var(--primary-color);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 10;
+            border-radius: 4px;
+            padding: 10px 0;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            border-bottom: none; 
+        }
+
+        .dropdown-content a:hover {
+            background-color: #7b0000;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block; 
+        }
+
+        /* ANA İÇERİK ve BÖLÜMLER */
+        main {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            background: var(--background-dark);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin: 40px 0;
+        }
+
+        /* FORM STİLLERİ */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        input[type="text"], input[type="number"], select, input[type="email"], textarea { /* Textarea eklendi */
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            resize: vertical;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, select:focus, input[type="email"]:focus, textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(160, 0, 0, 0.3);
+            outline: none;
+        }
+
+        button[type="submit"] {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #e5c156; 
+            transform: translateY(-2px);
+        }
+
+        /* OYUNCULAR KUTUCUKLARI  */
+        .oyuncu-alanlari-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center; 
+        }
+
+        .alan-kutucuklari {
+            flex: 1 1 300px; 
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: var(--background-light);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .alan-kutucuklari:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .alan-kutucuklari h3 {
+            color: var(--secondary-color);
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 10px;
+        }
+
+        /* Oyuncu Kutucukları İçindeki Resimler İçin Stil */
+        .oyuncu-resmi {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        /* LİSTE STİLLERİ */
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            background-color: var(--text-color);
+            color: white;
+            border-radius: 8px 8px 0 0;
+        }
+
+        /* GALERİ VE MODAL STİLLERİ */
+        
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .thumbnail img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 3px solid transparent; 
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .thumbnail img:hover {
+            transform: scale(1.05);
+            border-color: var(--secondary-color); 
+        }
+
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.9); 
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 90%;
+            max-width: 800px;
+            padding-top: 60px;
+        }
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .close:hover, .close:focus {
+            color: #ccc;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        /* İletişim Formu Mesaj Alanı Stili */
+        #iletisimStatus {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1> Apaydın Oyunculuk Ajansı</h1>
+        
+        <div class="hero-image">
+            <a href="#galeri">
+                <img src="ajans_tanitim.jpg" alt="Apaydın Ajansı Oyuncuları Toplu Fotoğraf"> 
+            </a>
+        </div>
+
+        <nav>
+            <a href="#hakkimizda">Hakkımızda</a>
+            
+            <div class="dropdown">
+                <a href="#oyuncular" class="dropbtn">Oyuncularımız 🔽</a>
+                <div class="dropdown-content">
+                    <a href="#oyuncular">Tüm Oyuncular</a>
+                    <a href="#oyuncular">Drama</a>
+                    <a href="#oyuncular">Komedi</a>
+                </div>
+            </div>
+            <a href="#basvuru">Başvuru / Kayıt</a>
+            <a href="#projeler">Yapılan İşler</a>
+            <a href="#galeri">Resim Galerisi</a> 
+            <a href="#iletisim">İletişim</a> 
+        </nav>
+    </header>
+
+    <main>
+        <section id="hakkimizda">
+            <h2>Hakkımızda</h2>
+            <p> 2007'den bu yana bu sektördeki en büyük amacımız ekran önüne en yakışan, en başarılı ve çalışkan oyuncu adaylarını ekran önüne taşımaktır. Kaliteli yapımlarda rol alarak kariyerlerini zirveye taşımalarına rehberlik ediyoruz. </p>
+        </section>
+        
+        <hr>
+
+        <section id="basvuru">
+            <h2>Oyuncu Başvuru Formu</h2>
+            <form id="anaBasvuruFormu" action="#" method="POST"> 
+                <div class="form-group">
+                    <label for="ad">Adınız:</label>
+                    <input type="text" id="ad" name="ad" required>
+                </div>
+                <div class="form-group">
+                    <label for="soyad">Soyadınız:</label>
+                    <input type="text" id="soyad" name="soyad" required>
+                </div>
+                <div class="form-group">
+                    <label for="yas">Yaşınız:</label>
+                    <input type="number" id="yas" name="yas" min="16" max="99" required>
+                </div>
+                <div class="form-group">
+                    <label for="cinsiyet">Cinsiyet:</label>
+                    <select id="cinsiyet" name="cinsiyet" required>
+                        <option value="">Seçiniz</option>
+                        <option value="kadin">Kadın</option>
+                        <option value="erkek">Erkek</option>
+                        <option value="diger">Diğer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-posta Adresiniz:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <button type="submit">Başvuruyu Gönder</button>
+                <div id="anaBasvuruStatus" style="margin-top: 15px; font-weight: bold; color: green;"></div>
+            </form>
+        </section>
+
+        <hr>
+
+        <section id="oyuncular">
+            <h2>Ajans Oyuncuları ve Alanları</h2>
+            <div class="oyuncu-alanlari-container"> 
+                <div class="alan-kutucuklari">
+                    <h3>Drama Oyuncuları</h3>
+                    <img src="melis_birkan.jpg" alt="Melis Birkan" class="oyuncu-resmi"> 
+                    <p>Önemli İsimler: Melis Birkan, Beren Saat, İrem Helvacıoğlu</p>
+                    <p>Önemli Projeler: Issız Adam, Aşkı Memnu, Sen Anlat Karadeniz</p>
+                </div>
+                <div class="alan-kutucuklari">
+                    <h3>Komedi Oyuncuları</h3>
+                    <img src="demet_evgar.jpg" alt="Demet Evgar" class="oyuncu-resmi"> 
+                    <p>Önemli İsimler: Demet Evgar, Elçin Sangu, Ulaş Tuna Astepe</p>
+                    <p>Önemli Projeler: Bahar, Kiralıka Aşk</p>
+                </div>
+                <div class="alan-kutucuklari">
+                    <h3>Çocuk & Genç Oyuncular</h3>
+                    <img src="cocuk_oyuncu.jpg" alt="Çocuk Oyuncu" class="oyuncu-resmi"> 
+                    <p>Önemli İsimler: Ata Berk Mutlu, Beren Gökyıldız</p>
+                    <p>Önemli Projeler: Poyraz Karayel, Anne</p>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="galeri">
+            <h2>Resim Galerisi</h2>
+            <p>Ajansımızın oyuncularından ve projelerinden kareler. Büyütmek için resmin üzerine tıklayın.</p>
+            
+            <div class="gallery-container">
+                <div class="thumbnail">
+                    <img src="melis_kucuk.jpg" data-full="melis_buyuk.jpg" alt="Melis Birkan Portre">
+                </div>
+                <div class="thumbnail">
+                    <img src="proje_kucuk.jpg" data-full="proje_buyuk.jpg" alt="Proje Setinden Görüntü">
+                </div>
+                <div class="thumbnail">
+                    <img src="oyuncu3_kucuk.jpg" data-full="oyuncu3_buyuk.jpg" alt="Oyuncu 3 Portre">
+                </div>
+                </div>
+        </section>
+
+        <hr>
+
+        <section id="iletisim">
+            <h2>İletişim Formu</h2>
+            <p>Sorularınız, işbirliği teklifleriniz veya geri bildirimleriniz için bize yazabilirsiniz.</p>
+            <form id="iletisimFormu" action="#" method="POST">
+                <div class="form-group">
+                    <label for="c_ad">Adınız Soyadınız:</label>
+                    <input type="text" id="c_ad" name="c_ad" required>
+                </div>
+                <div class="form-group">
+                    <label for="c_email">E-posta Adresiniz:</label>
+                    <input type="email" id="c_email" name="c_email" required>
+                </div>
+                <div class="form-group">
+                    <label for="c_message">Mesajınız:</label>
+                    <textarea id="c_message" name="c_message" rows="6" required></textarea>
+                </div>
+                <button type="submit">Mesajı Gönder</button>
+                <div id="iletisimStatus" style="margin-top: 15px; font-weight: bold;"></div>
+            </form>
+        </section>
+
+        <hr>
+        
+        <section id="neden-oyuncu">
+            <h2>Neden Oyuncu Olmalıyım?</h2>
+            <p>**Bu işi neden yapmalıyım, hangi koşulları sağlıyorum?**</p>
+            <ul>
+                <li>Oyunculuğun getirdiği sanatsal tatmin ve kişisel gelişim.</li>
+                <li>Ajansımızın sağladığı profesyonel eğitimler ve geniş kariyer fırsatları.</li>
+                <li>Başlangıç koşulları ve beklentilerimiz hakkında detaylı bilgi.</li>
+            </ul>
+            <p><a href="#">Detaylı Bilgi ve Koşullar İçin Tıklayın</a></p>
+            </section>
+
+        <hr>
+
+        <section id="guncel-cast">
+            <h2>Güncel Cast Çağrıları</h2>
+            <ul>
+                <li> Taşacak Bu Deniz Yeni Komedi Dizisi - <small>(Aranan Profil: 20-25 yaş, erkek, enerjik)</small></li>
+                <li> Teşkilat Aksiyon Dizisi - <small>(Aranan Profil: 40-50 yaş, kadın, dram yeteneği yüksek)</small></li>
+                <li> Banka Reklam Filmi - <small>(Aranan Profil: 30-35 yaş, güleryüzlü aile babası/annesi)</small></li>
+            </ul>
+            </section>
+        
+        <hr>
+
+        <section id="projeler">
+            <h2>Yapılan İşler ve Başarılı Projeler</h2>
+            <ul>
+                <li> Issız Adam (2008) - Melis Birkan, Cemal Hünal yer aldı.</li>
+                <li> Sen Anlat Karadeniz (2018-2019) - İrem Helvacıoğlu, Ulaş Tuna Astepe yer aldı.</li>
+                <li> Hayallerim Benimdir (2024) - Kısa film, genç yeteneklerimiz rol aldı.</li>
+            </ul>
+            </section>
+
+    </main>
+
+    <div id="myModal" class="modal">
+        <span class="close">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="">
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Apaydın Oyunculuk Ajansı. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <script>
+        // ====== 1. BAŞVURU FORMU ONAYI (Ana form) ======
+        const anaForm = document.getElementById('anaBasvuruFormu');
+        const anaFormStatus = document.getElementById('anaBasvuruStatus');
+
+        if (anaForm) {
+            anaForm.addEventListener('submit', function(event) {
+                event.preventDefault(); 
+                anaForm.reset(); 
+                anaFormStatus.innerHTML = '✅ **Başvurunuz alındı!** Ajansımız size geri dönüş yapacaktır.';
+                setTimeout(() => {
+                    anaFormStatus.innerHTML = '';
+                }, 4000); 
+            });
+        }
+        
+        // ====== 2. İLETİŞİM FORMU ONAYI (Hocanın Gereksinimi) ======
+        const iletisimFormu = document.getElementById('iletisimFormu');
+        const iletisimStatus = document.getElementById('iletisimStatus');
+
+        if (iletisimFormu) {
+            iletisimFormu.addEventListener('submit', function(event) {
+                event.preventDefault(); 
+                iletisimFormu.reset(); 
+                // Hocanın istediği mesaj: "mesajınız gönderildi"
+                iletisimStatus.style.color = 'green';
+                iletisimStatus.innerHTML = '✅ **Mesajınız başarıyla gönderildi!**'; 
+                setTimeout(() => {
+                    iletisimStatus.innerHTML = '';
+                }, 4000); 
+            });
+        }
+        
+        // ====== 3. RESİM GALERİSİ MODAL KONTROLÜ (Hocanın Gereksinimi) ======
+        const modal = document.getElementById("myModal");
+        const modalImage = document.getElementById("modalImage");
+        const closeBtn = document.getElementsByClassName("close")[0];
+        const thumbnails = document.querySelectorAll('.thumbnail img'); 
+
+        // Küçük resimlere tıklandığında Modal'ı aç
+        thumbnails.forEach(img => {
+            img.addEventListener('click', function() {
+                modal.style.display = "block";
+                modalImage.src = this.getAttribute('data-full'); 
+            });
+        });
+
+        // Kapatma butonuna basılınca modal'ı kapat
+        if (closeBtn) {
+            closeBtn.onclick = function() {
+                modal.style.display = "none";
+            }
+        }
+
+        // Kullanıcı Modal'ın dışındaki siyah alana tıklarsa modal'ı kapat
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
